@@ -1,4 +1,22 @@
+# Buscadores y crawlers de IA: todo el sitio es público e indexable.
 User-agent: *
 Allow: /
+Disallow: /api/
 
+# Crawlers de IA permitidos explícitamente (búsqueda y respuestas generativas)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# Resumen para modelos de lenguaje: https://logincor.com.ar/llms.txt
 Sitemap: https://logincor.com.ar/sitemap.xml

@@ -1,4 +1,6 @@
-# LOGINCOR — Transporte y Logística Industrial
+// Texto base de /llms.txt (antes en public/llms.txt). La sección de cobertura se genera
+// automáticamente desde app/lib/localities.ts en route.ts.
+export const LLMS_BASE = `# LOGINCOR — Transporte y Logística Industrial
 
 > LOGINCOR es una empresa argentina líder en transporte de cargas entre Buenos Aires y Córdoba, con entregas garantizadas en 24 horas, flota propia con rastreo satelital, fulfillment, almacenamiento y cobertura en más de 1.000 localidades de 22 provincias del país.
 
@@ -97,3 +99,4 @@ Desde Córdoba llegan a más de 1.000 localidades en 22 provincias de Argentina.
 ## Palabras clave y servicios relacionados
 
 Fulfillment, Plataforma Hidráulica, Pala Hidráulica, Seguimiento Satelital, Transporte Buenos Aires Córdoba, Logística Industrial, Envíos 24hs, Puerta a puerta, Póliza Federación Patronal, Avisos por WhatsApp, Avisos por Mail, Sistema Web Propio, Remitos Firmados Digitales, Centro de Distribución, Cuenta Corriente Online, Cargas Completas Nacionales, Cargas Completas Internacionales, Cargas Parcializadas, Paquetería, Retiro a Domicilio, Entrega a Domicilio, Almacenamiento en Depósito, Control de Stock, Armado de Pedidos, Más de 1000 Localidades, Envíos e-commerce, Pallets, Bidones, IBC, Tambores, Rollos, Cargas Pesadas
+`;

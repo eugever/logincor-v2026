@@ -5,6 +5,7 @@ import GaleriaCarrusel from "./components/GaleriaCarrusel";
 import SGEHooks from "./components/SGEHooks";
 import SucursalMap from "./components/SucursalMap";
 import ArgentinaMapWrapper from "./components/ArgentinaMapWrapper";
+import CoberturaLocalidades from "./components/CoberturaLocalidades";
 import { PROVINCE_LOCALITIES } from "@/app/lib/localities";
 import RetiroButton from "./components/RetiroButton";
 
@@ -333,12 +334,13 @@ export default function Home() {
         <main className="max-w-7xl mx-auto px-6 py-16">
           {/* HERO */}
           <section className="mb-16 text-center">
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
-              style={{ background: 'rgba(233,78,27,0.1)', border: '1px solid rgba(233,78,27,0.3)' }}
-            >
-              <span className="w-2 h-2 rounded-full animate-pulse-slow" style={{ background: brand.secondary }} />
-              <span className="text-xs font-mono uppercase tracking-widest" style={{ color: brand.secondary }}>
+            {/* Indicador "en vivo": punto con pulso tipo radar + medidor de barras + texto titilando */}
+            <div className="flota-activa inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 mb-6">
+              <span className="flota-dot" aria-hidden="true" />
+              <span className="flota-meter" aria-hidden="true">
+                <i /><i /><i /><i />
+              </span>
+              <span className="flota-text text-xs font-mono uppercase tracking-widest">
                 Flota activa · Buenos Aires — Córdoba
               </span>
             </div>
@@ -612,6 +614,7 @@ export default function Home() {
           >
             <ArgentinaMapWrapper />
           </div>
+          <CoberturaLocalidades />
         </section>
 
         {/* SUCURSALES */}

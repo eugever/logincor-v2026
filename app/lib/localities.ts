@@ -727,3 +727,46 @@ export const PROVINCE_LOCALITIES: Record<string, Locality[]> = {
     { name: "Yerba Buena", salidas: S, entrega: E },
   ],
 };
+
+// ─── Helpers para SEO / páginas de cobertura ──────────────────────────────────
+
+export const SITE_URL = "https://logincor.com.ar";
+
+/** "Santiago del Estero" → "santiago-del-estero", "Río Negro" → "rio-negro" */
+export function slugify(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export interface ProvinceCoverage {
+  name: string;
+  slug: string;
+  localities: Locality[];
+}
+
+/** Provincias con localidades cargadas, ordenadas alfabéticamente (localidades también). */
+export const PROVINCES: ProvinceCoverage[] = Object.entries(PROVINCE_LOCALITIES)
+  .map(([name, locs]) => ({
+    name,
+    slug: slugify(name),
+    localities: [...locs].sort((a, b) => a.name.localeCompare(b.name, "es")),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+export const TOTAL_LOCALITIES = PROVINCES.reduce((n, p) => n + p.localities.length, 0);
+
+export function getProvinceBySlug(slug: string): ProvinceCoverage | undefined {
+  return PROVINCES.find((p) => p.slug === slug);
+}
+
+/** Resumen de frecuencias/plazos de una provincia (ej. "Lunes, miércoles y viernes"). */
+export function provinceSummary(p: ProvinceCoverage): { salidas: string[]; entregas: string[] } {
+  return {
+    salidas: [...new Set(p.localities.map((l) => l.salidas))],
+    entregas: [...new Set(p.localities.map((l) => l.entrega))],
+  };
+}
